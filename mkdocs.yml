@@ -96,6 +96,7 @@ nav:
       - Overview: programs/index.md
       - CREST: programs/crest.md
       - DFTB+: programs/dftbplus.md
+      - Gaussian: programs/gaussian.md
       - geomeTRIC: programs/geometric.md
       - ORCA: programs/orca.md
       - Psi4: programs/psi4.md

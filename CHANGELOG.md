@@ -6,6 +6,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ## [unreleased]
 
+### Added
+
+- `gaussian`, a decode-only codec for Gaussian 16 Opt+Freq logs (`optimization` and `transition_state`): the archive block of the last job step gives the geometry, charge and multiplicity, SCF energy and Cartesian Hessian, with the frequencies, NImag, thermal corrections, level of theory and routes in `extras["gaussian"]`. It has no encoder and no entry point, so qccompute does not run it.
+
 ## [0.22.0] - 2026-11-19
 
 The final release of the 0.22.0 alphas and release candidate: their entries below make up its changes since 0.21. Since 0.22.0rc1:

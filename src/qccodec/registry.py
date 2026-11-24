@@ -19,6 +19,7 @@ from .native import NativeInput
 _BUILTIN: dict[str, str] = {
     "terachem": "terachem",
     "orca": "orca",
+    "gaussian": "gaussian",
     "crest": "crest",
     "xtb": "xtb",
     "psi4": "psi4",

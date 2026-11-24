@@ -74,6 +74,7 @@ Each program has a documentation page and a runnable example script for every ca
 | --- | --- | --- |
 | [`crest`](https://qccodec.docs.afh.org/programs/crest/) | energy, gradient, hessian, optimization, conformer_search | GFN-xTB and GFN-FF built in |
 | [`dftbplus`](https://qccodec.docs.afh.org/programs/dftbplus/) | energy, gradient, hessian, optimization | DFTB3, SCC-DFTB, DFTB, and xTB; parameter-set settings from qcref |
+| [`gaussian`](https://qccodec.docs.afh.org/programs/gaussian/) | optimization, transition_state | Decode only: reads finished Gaussian 16 Opt+Freq logs (archive block: geometry, energy, Hessian) |
 | [`geometric`](https://qccodec.docs.afh.org/programs/geometric/) | optimization, transition_state, irc | Drives any gradient program (`qccodec[geometric]`) |
 | [`sella`](https://qccodec.docs.afh.org/programs/sella/) | optimization, transition_state, irc | Drives any gradient program; optional Hessian program (`qccodec[sella]`) |
 | [`orca`](https://qccodec.docs.afh.org/programs/orca/) | energy, gradient, hessian, optimization, transition_state | |
