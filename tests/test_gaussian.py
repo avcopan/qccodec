@@ -184,3 +184,31 @@ def test_has_no_encoder() -> None:
     assert gaussian.codec._encode is None
     with pytest.raises(EncoderError):
         gaussian.codec.encode(None)  # type: ignore[arg-type]
+
+
+def test_terminator_split_across_lines_ends_the_block() -> None:
+    r"""A ``\@`` broken over two lines must not merge a block into the next one.
+
+    In RGD1 and stjohn logs an Opt-only block (no Hessian) can come first, with its
+    terminator split like this; searching for ``\@`` ran it on into the Freq block
+    that follows, and the Hessian was read from the wrong place.
+    """
+    text = (CASES[0] / "stdout").read_text()
+    start = text.rfind("\n 1\\1\\")
+    end = text.find("\\@", start) + 2
+    block = text[start:end]
+    parts = "".join(line[1:] for line in block.split("\n")[1:]).split("\\\\")
+    assert len(parts) == 8  # header, route, title, atoms, properties, Hessian, ...
+    flat = (
+        "\\\\".join([*parts[:5], parts[6]]) + "\\\\\\"
+    )  # no Hessian; ends in 3 backslashes
+    lines = [flat[i : i + 69] for i in range(0, len(flat), 69)]
+    assert lines[-1].endswith("\\")  # the terminator will wrap before its @
+    opt_only = "\n 1\\1\\" + "\n ".join(lines) + "\n @"
+    doubled = text[:start] + opt_only + "\n\n A QUOTATION\n" + block + text[end:]
+    codec = get_codec("gaussian")
+    data = codec.parse(CalcType.optimization, stdout=doubled)
+    expected = codec.parse(CalcType.optimization, stdout=text)
+    assert np.array_equal(
+        data.frames[0].results.hessian, expected.frames[0].results.hessian
+    )

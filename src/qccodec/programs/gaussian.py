@@ -51,7 +51,9 @@ from ..utils import re_search
 
 codec = Codec("gaussian", calctypes={CalcType.optimization, CalcType.transition_state})
 
-_ARCHIVE = re.compile(r"^ 1\\1\\.*?\\@", re.MULTILINE | re.DOTALL)
+# An archive block is a run of lines that start with a space (it is followed by a blank
+# line). Its ``\\@`` terminator can be split across two lines, so it is not searched for.
+_ARCHIVE = re.compile(r"^ 1\\1\\.*(?:\n .*)*", re.MULTILINE)
 _GEOMETRY = re.compile(r"^\\?(-?\d+),(\d+)\\")
 _FLOAT = r"[-+]?\d+\.\d+(?:[eE][-+]?\d+)?"
 _NOT_FOUND_CONTEXT = 300  # characters of the log kept in a MatchNotFoundError
@@ -148,7 +150,10 @@ def _hessian(stdout: str) -> np.ndarray:
     natoms = len(archive["atoms"])
     n = 3 * natoms
     text = archive["hessian"]
-    values = [float(v) for v in text.split(",")] if text else []
+    try:
+        values = [float(v) for v in text.split(",")] if text else []
+    except ValueError:  # an opt-only block: the gradient, then the terminator
+        values = []
     if len(values) != n * (n + 1) // 2:
         raise _not_found("a lower-triangle Hessian in the last archive block", stdout)
     hessian = np.zeros((n, n))
